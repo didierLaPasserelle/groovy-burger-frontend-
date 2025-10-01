@@ -5,6 +5,13 @@ import styled from "styled-components"
 import { getInputTextsConfig, getSelectInputConfig } from "./inputConfig"
 import { Product } from "@/types/Product"
 import { FormEvents } from "@/types/FormEvents"
+import { MultiSelect } from "@/components/reusable-ui/MultiSelect/MultiSelect"
+
+const options = [
+  { value: "chocolate", label: "Chocolate" },
+  { value: "strawberry", label: "Strawberry" },
+  { value: "vanilla", label: "Vanilla" },
+]
 
 export type InputsProps = {
   product: Product
@@ -39,13 +46,14 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
         </div>
         {/* CATEGORIES */}
         <div className="categories">
-          <TextInput
+          {/* <TextInput
             {...inputTexts[2]}
             onChange={onChange}
             version="minimalist"
             onFocus={onFocus}
             onBlur={onBlur}
-          />
+          /> */}
+          <MultiSelect options={options} />
         </div>
         {/* PRICE */}
         <TextInput
@@ -81,7 +89,6 @@ const InputsStyled = styled.div`
   grid-row-gap: 8px;
   grid-column-gap: 8px;
 
-
   // ROW 1
   .first-row {
     grid-area: 1/1/2/4;
@@ -92,14 +99,13 @@ const InputsStyled = styled.div`
     .title {
       grid-template-areas: 1/1/2/2;
       /* border: 1px solid blue; */
-
     }
 
-    .image-source{
+    .image-source {
       grid-template-areas: 1/2/-1/-1;
       /* border: 1px solid green; */
       /* overflow: hidden;  */
-      min-width: 0;  // hyper important pour empecher le Select de déborder sur la largeur.
+      min-width: 0; // hyper important pour empecher le Select de déborder sur la largeur.
     }
   }
 
@@ -107,7 +113,6 @@ const InputsStyled = styled.div`
   .categories {
     grid-area: 2/1/-3/-1;
   }
-
 
   // ROW 3
   .price {
