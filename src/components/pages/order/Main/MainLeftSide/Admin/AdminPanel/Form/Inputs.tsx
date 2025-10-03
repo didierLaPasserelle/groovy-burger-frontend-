@@ -8,12 +8,6 @@ import { FormEvents } from "@/types/FormEvents"
 import { MultiSelect } from "@/components/reusable-ui/MultiSelect/MultiSelect"
 import { useOrderContext } from "@/context/OrderContext"
 
-const options = [
-  { value: "chocolate", label: "Chocolate" },
-  { value: "strawberry", label: "Strawberry" },
-  { value: "vanilla", label: "Vanilla" },
-]
-
 export type InputsProps = {
   product: Product
 } & FormEvents
@@ -24,6 +18,17 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
 
     const inputTexts = getInputTextsConfig(product)
     const inputSelects = getSelectInputConfig(product)
+
+
+    const onChangeMulti = (selectedCatagories: unknown) => {
+      const eventMulti = {
+        target: {
+          name: "categories",
+          value: selectedCatagories
+        }
+      }
+      onChange && onChange(eventMulti)
+    }
 
     // affichage
     return (
@@ -56,7 +61,7 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
             onFocus={onFocus}
             onBlur={onBlur}
           /> */}
-          <MultiSelect menuPlacement="auto" options={categories} />
+          <MultiSelect menuPlacement="auto" options={categories} onChange={onChangeMulti} />
         </div>
         {/* PRICE */}
         <TextInput
