@@ -6,6 +6,7 @@ import { getInputTextsConfig, getSelectInputConfig } from "./inputConfig"
 import { Product } from "@/types/Product"
 import { FormEvents } from "@/types/FormEvents"
 import { MultiSelect } from "@/components/reusable-ui/MultiSelect/MultiSelect"
+import { useOrderContext } from "@/context/OrderContext"
 
 const options = [
   { value: "chocolate", label: "Chocolate" },
@@ -19,6 +20,8 @@ export type InputsProps = {
 
 export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
   ({ product, onChange, onFocus, onBlur }, ref) => {
+    const { categories } = useOrderContext()
+
     const inputTexts = getInputTextsConfig(product)
     const inputSelects = getSelectInputConfig(product)
 
@@ -53,7 +56,7 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
             onFocus={onFocus}
             onBlur={onBlur}
           /> */}
-          <MultiSelect menuPlacement="auto" options={options} />
+          <MultiSelect menuPlacement="auto" options={categories} />
         </div>
         {/* PRICE */}
         <TextInput
