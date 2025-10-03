@@ -53,7 +53,7 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
             onFocus={onFocus}
             onBlur={onBlur}
           /> */}
-          <MultiSelect options={options} />
+          <MultiSelect menuPlacement="auto" options={options} />
         </div>
         {/* PRICE */}
         <TextInput
