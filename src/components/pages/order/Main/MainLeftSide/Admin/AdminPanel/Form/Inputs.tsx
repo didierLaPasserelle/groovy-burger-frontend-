@@ -9,6 +9,7 @@ import { MultiSelect } from "@/components/reusable-ui/MultiSelect/MultiSelect"
 import { useOrderContext } from "@/context/OrderContext"
 import { MultiValue } from "react-select"
 import { Category } from "@/types/Category"
+import { IoPricetag } from "react-icons/io5"
 
 export type InputsProps = {
   product: Product
@@ -55,17 +56,12 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
         </div>
         {/* CATEGORIES */}
         <div className="categories">
-          {/* <TextInput
-            {...inputTexts[2]}
-            onChange={onChange}
-            version="minimalist"
-            onFocus={onFocus}
-            onBlur={onBlur}
-          /> */}
           <MultiSelect
             menuPlacement="auto"
             options={categories}
-            onChange={(selectedValues) => onChangeMulti(selectedValues)}
+            onChange={onChangeMulti}
+            customIcon={IoPricetag}
+            placeholder="Catégorie (ex: Boisson)"
           />
         </div>
         {/* PRICE */}
