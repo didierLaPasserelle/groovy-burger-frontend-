@@ -26,7 +26,7 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
           name: "categories",
           value: selectedCatagories
         }
-      }
+      } as React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
       onChange && onChange(eventMulti)
     }
 
