@@ -10,6 +10,7 @@ import { useOrderContext } from "@/context/OrderContext"
 import { MultiValue } from "react-select"
 import { Category } from "@/types/Category"
 import { IoPricetag } from "react-icons/io5"
+import { ADMIN_TAB_LABEL } from "@/constants/tab"
 
 export type InputsProps = {
   product: Product
@@ -17,7 +18,7 @@ export type InputsProps = {
 
 export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
   ({ product, onChange, onFocus, onBlur }, ref) => {
-    const { categories, productSelected } = useOrderContext()
+    const { categories, productSelected, newProduct, currentTabSelected } = useOrderContext()
 
     const inputTexts = getInputTextsConfig(product)
     const inputSelects = getSelectInputConfig(product)
@@ -62,7 +63,9 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
             onChange={onChangeMulti}
             customIcon={IoPricetag}
             placeholder="Catégorie (ex: Boisson)"
-            value={productSelected.categories}
+            value={currentTabSelected === ADMIN_TAB_LABEL.ADD ? newProduct.categories : productSelected.categories}
+            onFocus={onFocus}
+            onBlur={onBlur}
           />
         </div>
         {/* PRICE */}
