@@ -17,7 +17,7 @@ export type InputsProps = {
 
 export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
   ({ product, onChange, onFocus, onBlur }, ref) => {
-    const { categories } = useOrderContext()
+    const { categories, productSelected } = useOrderContext()
 
     const inputTexts = getInputTextsConfig(product)
     const inputSelects = getSelectInputConfig(product)
@@ -62,6 +62,7 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
             onChange={onChangeMulti}
             customIcon={IoPricetag}
             placeholder="Catégorie (ex: Boisson)"
+            value={productSelected.categories}
           />
         </div>
         {/* PRICE */}
