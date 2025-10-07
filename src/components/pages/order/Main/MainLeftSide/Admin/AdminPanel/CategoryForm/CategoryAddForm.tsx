@@ -38,8 +38,6 @@ export default function CategoryAddForm() {
   const { newCategory, setNewCategory, handleAddCategory } = useOrderContext()
   const { isSubmitted, displaySuccessMessage } = useSuccessMessage()
 
-
-  //@ts-ignore
   const { username } = useParams()
   const labelInputRef = useRef<HTMLInputElement>(null)
 
