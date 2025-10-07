@@ -1,5 +1,5 @@
 import Button from "@/components/reusable-ui/Button"
-import SubmitMessage from "./SubmitMessage"
+import SubmitMessage from "./AddForm/SubmitMessage"
 
 type SubmitButton = {
   isSubmitted: boolean

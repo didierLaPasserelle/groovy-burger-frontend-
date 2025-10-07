@@ -8,19 +8,27 @@ import HintMessage from "./AdminPanel/EditForm/HintMessage"
 import AddForm from "./AdminPanel/AddForm/AddForm"
 import { TabType } from "@/types/Tab"
 import { ADMIN_TAB_LABEL } from "@/constants/tab"
+import { IoPricetag } from "react-icons/io5"
+import CategoryAddForm from "./AdminPanel/CategoryForm/CategoryAddForm"
 
 export const getTabsConfig = (hasAlreadyBeenClicked?: boolean): TabType[] => [
   {
-    index: ADMIN_TAB_LABEL.ADD,
+    index: ADMIN_TAB_LABEL.PRODUCT_ADD,
     label: "Ajouter un produit",
     Icon: <AiOutlinePlus />,
     Content: <AddForm />,
   },
   {
-    index: ADMIN_TAB_LABEL.EDIT,
+    index: ADMIN_TAB_LABEL.PRODUCT_EDIT,
     label: "Modifier un produit",
     Icon: <MdModeEditOutline />,
     Content: hasAlreadyBeenClicked ? <EditForm /> : <HintMessage />,
+  },
+  {
+    index: ADMIN_TAB_LABEL.CATEGORY_ADD,
+    label: "Créer une catégorie",
+    Icon: <IoPricetag />,
+    Content: <CategoryAddForm />,
   },
 ]
 
