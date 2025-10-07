@@ -1,13 +1,14 @@
 import { IoIosPricetag } from "react-icons/io"
 import { PiPaintBucketFill } from "react-icons/pi";
 import { BsFillCameraFill } from "react-icons/bs";
-import { categoryIconsOptions, colorsOptions } from "@/constants/select"
+import { categoryIconsOptions, CategoryOptions, colorsOptions } from "@/constants/select"
 import { Category } from "@/types/Category"
 
 // Ci-dessous : tous les champs qui permettent de configurer par défault notre formulaire CategoryForm (+ les values de notre formulaire)
 
-// en gros, en dessous, c'est tous les props que va recevoir le composant <TextInput/> dans CategoryForm
-export const getCategoryTextInputsConfig = (newCategory: Category) => [
+// en gros, en dessous, c'est tous les props que va recevoir le composant <TextInput/> dans CategoryAddForm
+
+export const getCategoryTextInputsConfig = (newCategory: Category): CategoryTextInput[] => [
   {
     id: "1",
     name: "label",
@@ -19,8 +20,8 @@ export const getCategoryTextInputsConfig = (newCategory: Category) => [
   },
 ]
 
-// en gros, en dessous, c'est tous les props que va recevoir le composant <Select/> dans CategoryForm
-export const getCategorySelectInputConfig = (newCategory: Category) => [
+// en gros, en dessous, c'est tous les props que va recevoir le composant <Select/> dans CategoryAddForm
+export const getCategorySelectInputConfig = (newCategory: Category): CategorySelectInput[] => [
   {
     id: "2",
     name: "color",
@@ -41,3 +42,21 @@ export const getCategorySelectInputConfig = (newCategory: Category) => [
     selectPlaceholder: "Sélectionner une icône"
   },
 ]
+
+type BaseField = {
+  id: string;
+  name: string;
+  value: string;
+  Icon: JSX.Element;
+  className: string;
+}
+
+type CategoryTextInput = BaseField & {
+  version: string;
+  placeholder: string;
+}
+
+type CategorySelectInput = BaseField & {
+  options: CategoryOptions
+  selectPlaceholder: string;
+}
