@@ -7,30 +7,70 @@ import CategoryPreview from "./CategoryPreview"
 import TextInput from "@/components/reusable-ui/TextInput"
 import SelectInput from "@/components/reusable-ui/SelectInput"
 import { getCategorySelectInputConfig, getCategoryTextInputsConfig } from "./categoryFormConfig"
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 import { useParams } from "react-router-dom"
+import { EMPTY_CATEGORY } from "@/constants/categories"
+import z from "zod"
+
+const categoryIconSchema = z.enum([
+  "sandwich",
+  "verre",
+  "veggies",
+  "dessert",
+  "frites",
+  "chocolateBar",
+])
+
+const categoryFormSchemaStrict = z.object({
+  id: z.uuid(),
+  label: z
+    .string()
+    .nonempty("Veuillez entrer un nom de catégorie")
+    .min(2, "La catégorie doit contenir au moins 2 caractères")
+    .max(20, "La catégorie ne peut pas dépasser 20 caractères")
+    .regex(/^[\p{L}\s'-]+$/u, "La catégorie ne doit contenir que des lettres, des espaces, des tirets ou des apostrophes"),
+  color: z.string().min(1, "Veuillez choisir une couleur de catégorie"),
+  icon: categoryIconSchema.optional(),
+})
 
 export default function CategoryAddForm() {
   // state
-  const { newCategory, setNewCategory } = useOrderContext()
-  const { isSubmitted } = useSuccessMessage()
+  const { newCategory, setNewCategory, handleAddCategory } = useOrderContext()
+  const { isSubmitted, displaySuccessMessage } = useSuccessMessage()
+
 
   //@ts-ignore
   const { username } = useParams()
   const labelInputRef = useRef<HTMLInputElement>(null)
 
+  useEffect(() => {
+    labelInputRef && labelInputRef.current?.focus()
+  }, [])
+
   // comportements
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    // if (!username) return
-    // const newProductToAdd = {
-    //   ...newProduct,
-    //   id: crypto.randomUUID(),
-    //   price: replaceFrenchCommaWithDot(newProduct.price),
-    // }
-    // handleAdd(newProductToAdd, username)
-    // setNewProduct(EMPTY_PRODUCT)
-    // displaySuccessMessage()
+    if (!username) return
+
+    const newCategoryToAdd = {
+      ...newCategory,
+      id: crypto.randomUUID(),
+    }
+
+    const result = categoryFormSchemaStrict.safeParse(newCategoryToAdd)
+    if (!result.success) {
+      result.error.issues.map((error) => {
+        alert(`${error.message}`)
+        // remplacer le message d'alert avec la fonction ci-dessous que hje n'ai pas eu le temps de définir
+        // displayToastNotification(`${error.message}`, "error", { position: "bottom-right" })
+      })
+      return
+    }
+
+    handleAddCategory(newCategoryToAdd, username)
+    setNewCategory(EMPTY_CATEGORY)
+
+    displaySuccessMessage()
   }
 
   const handleChange = (
@@ -80,7 +120,6 @@ export default function CategoryAddForm() {
           submitMessage="Nouvelle catégorie créée"
         />
       </div>
-      <SubmitButton isSubmitted={isSubmitted} />
     </CategoryFormStyled>
   )
 }
@@ -101,14 +140,6 @@ const CategoryFormStyled = styled.form`
     grid-column: 1/2;
     border: 1px solid ${theme.colors.greyLight};
     border-radius: ${theme.borderRadius.round};
-  }
-
-  .category-label {
-    // pour ajuster l'icone, je sais pas pourquoi il ne suit pas le même style de marginHorizontal que .icon dans TextInput de base.
-    /* .icon {
-      margin-left: 15px;
-      margin-right: 15px;
-    } */
   }
 
   .form-footer {
