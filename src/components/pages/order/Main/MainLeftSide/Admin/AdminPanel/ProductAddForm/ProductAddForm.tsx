@@ -36,7 +36,7 @@ export default function ProductAddForm() {
   // affichage
   return (
     <Form product={newProduct} onSubmit={handleSubmit} onChange={handleChange}>
-      <SubmitButton isSubmitted={isSubmitted} />
+      <SubmitButton isSubmitted={isSubmitted} label="Ajouter un nouveau produit" />
     </Form>
   )
 }

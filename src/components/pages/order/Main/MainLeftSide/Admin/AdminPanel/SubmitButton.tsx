@@ -1,19 +1,21 @@
 import Button from "@/components/reusable-ui/Button"
-import SubmitMessage from "./ProductAddForm/SubmitMessage"
+import SubmitMessage from "./SubmitMessage"
 
-type SubmitButton = {
+type SubmitButtonProps = {
+  label?: string
   isSubmitted: boolean
+  submitMessage?: string
 }
 
-export default function SubmitButton({ isSubmitted }: SubmitButton) {
+export default function SubmitButton({ isSubmitted, label = "", submitMessage }: SubmitButtonProps) {
   return (
     <>
-      <Button
+      {label && <Button
         className="submit-button"
-        label={"Ajouter un nouveau produit au menu"}
+        label={label}
         version="success"
-      />
-      {isSubmitted && <SubmitMessage />}
+      />}
+      {isSubmitted && <SubmitMessage label={submitMessage} />}
     </>
   )
 }
