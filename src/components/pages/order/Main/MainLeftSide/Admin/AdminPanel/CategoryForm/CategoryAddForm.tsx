@@ -11,6 +11,7 @@ import { useEffect, useRef } from "react"
 import { useParams } from "react-router-dom"
 import { EMPTY_CATEGORY } from "@/constants/categories"
 import z from "zod"
+import { displayToastNotification } from "@/utils/toast"
 
 const categoryIconSchema = z.enum([
   "sandwich",
@@ -28,7 +29,10 @@ const categoryFormSchemaStrict = z.object({
     .nonempty("Veuillez entrer un nom de catégorie")
     .min(2, "La catégorie doit contenir au moins 2 caractères")
     .max(20, "La catégorie ne peut pas dépasser 20 caractères")
-    .regex(/^[\p{L}\s'-]+$/u, "La catégorie ne doit contenir que des lettres, des espaces, des tirets ou des apostrophes"),
+    .regex(
+      /^[\p{L}\s'-]+$/u,
+      "La catégorie ne doit contenir que des lettres, des espaces, des tirets ou des apostrophes"
+    ),
   color: z.string().min(1, "Veuillez choisir une couleur de catégorie"),
   icon: categoryIconSchema.optional(),
 })
@@ -57,11 +61,7 @@ export default function CategoryAddForm() {
 
     const result = categoryFormSchemaStrict.safeParse(newCategoryToAdd)
     if (!result.success) {
-      result.error.issues.map((error) => {
-        alert(`${error.message}`)
-        // remplacer le message d'alert avec la fonction ci-dessous que hje n'ai pas eu le temps de définir
-        // displayToastNotification(`${error.message}`, "error", { position: "bottom-right" })
-      })
+      result.error.issues.map((error) => displayToastNotification(error.message, "error"))
       return
     }
 
@@ -75,8 +75,6 @@ export default function CategoryAddForm() {
     event: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>
   ) => {
     const { name, value } = event.target
-    console.log("name: ", name)
-    console.log("value: ", value)
     setNewCategory({ ...newCategory, [name]: value })
   }
 
