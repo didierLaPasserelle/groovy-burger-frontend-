@@ -6,7 +6,7 @@ import Form from "../Form/Form"
 import SubmitButton from "../SubmitButton"
 import { useParams } from "react-router-dom"
 
-export default function AddForm() {
+export default function ProductAddForm() {
   // state
   const { handleAdd, newProduct, setNewProduct } = useOrderContext()
   const { isSubmitted, displaySuccessMessage } = useSuccessMessage()
