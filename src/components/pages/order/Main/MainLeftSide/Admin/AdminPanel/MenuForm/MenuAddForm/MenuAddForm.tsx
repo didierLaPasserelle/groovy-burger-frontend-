@@ -62,14 +62,14 @@ export default function MenuAddForm() {
       menuPrice = value
     }
 
-    const newMenuToUpdate = {
+    const newMenuToUpdate: Menu = {
       ...newMenu,
       [name]: value,
+      //@ts-expect-error
       price: menuPrice,
       categories: menuCategories,
     }
 
-    // @ts-expect-error
     setNewMenu(newMenuToUpdate)
   }
 

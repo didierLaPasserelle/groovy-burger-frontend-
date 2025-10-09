@@ -7,10 +7,9 @@ import { FormEvents } from "@/types/FormEvents"
 import { MultiSelect } from "@/components/reusable-ui/MultiSelect/MultiSelect"
 import { useOrderContext } from "@/context/OrderContext"
 import { MultiValue } from "react-select"
-import { Category } from "@/types/Category"
 import { IoPricetag } from "react-icons/io5"
-import { ADMIN_TAB_LABEL } from "@/constants/tab"
 import { Menu } from "@/types/Menu"
+import { Product } from "@/types/Product"
 
 export type MenuInputsProps = {
   menu: Menu
@@ -18,16 +17,27 @@ export type MenuInputsProps = {
 
 export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
   ({ menu, onChange, onFocus, onBlur }, ref) => {
-    const { categories, productSelected, newProduct, currentTabSelected } = useOrderContext()
+    const { products } = useOrderContext()
+
+    type MultiSelectOption = { value: string; label: string }
+
+    // Duck Typing : si au moins y'a un Product c'est ok, même si y'a plusse de propriétés que prévu dans le type attendu.
+    const multiSelectProductOptions: (MultiSelectOption & Product)[] = products ? products.map((product) => {
+      return ({
+        ...product,
+        label: product.title, // "label" rajouté ici pour satisfaire aux props "options" qui exige au moins la propriété "label" dans le MultiSelect plus bas
+        value: product.id, // "value" rajouté ici pour satisfaire aux props "options" qui exige au moins la propriété "value" dans le MultiSelect plus bas
+      })
+    }) : []
 
     const inputTexts = getInputTextsConfig(menu)
     const inputSelects = getSelectInputConfig(menu)
 
-    const onChangeMulti = (selectedCategories: MultiValue<Category>) => {
+    const onChangeMulti = (selectedProducts: MultiValue<Product>) => {
       const eventMulti = {
         target: {
-          name: "categories",
-          value: selectedCategories
+          name: "products",
+          value: selectedProducts
         },
       } as unknown as React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
       onChange && onChange(eventMulti)
@@ -55,15 +65,15 @@ export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
             onBlur={onBlur}
           />
         </div>
-        {/* CATEGORIES */}
-        <div className="categories">
+        {/* PRODUCTS INCLUS DANS LE MENU */}
+        <div className="products">
           <MultiSelect
             menuPlacement="auto"
-            options={categories}
+            options={multiSelectProductOptions}
             onChange={onChangeMulti}
             customIcon={IoPricetag}
             placeholder="Produits inclus dans le menu"
-            value={currentTabSelected === ADMIN_TAB_LABEL.PRODUCT_ADD ? newProduct.categories : productSelected.categories}
+            value={menu.products}
             onFocus={onFocus}
             onBlur={onBlur}
           />
@@ -123,7 +133,7 @@ const MenuInputsStyled = styled.div`
   }
 
   // ROW 2
-  .categories {
+  .products {
     grid-area: 2/1/-3/-1;
   }
 
