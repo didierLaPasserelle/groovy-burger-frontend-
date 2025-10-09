@@ -16,7 +16,7 @@ export default function BasketProducts() {
     basket,
     isModeAdmin,
     handleDeleteBasketProduct,
-    menu,
+    products,
     handleProductSelected,
     productSelected,
   } = useOrderContext()
@@ -28,18 +28,18 @@ export default function BasketProducts() {
     username && handleDeleteBasketProduct(id, username)
   }
 
-  const getPrice = (menuProduct: Product) => {
-    return convertStringToBoolean(menuProduct.isAvailable)
-      ? formatPrice(menuProduct.price)
+  const getPrice = (product: Product) => {
+    return convertStringToBoolean(product.isAvailable)
+      ? formatPrice(product.price)
       : BASKET_MESSAGE.NOT_AVAILABLE
   }
 
   return (
     <TransitionGroup component={BasketProductsStyled} className={"transition-group"}>
       {basket.map((basketProduct) => {
-        if (menu === undefined) return <></>
-        const menuProduct = findObjectById(basketProduct.id, menu)
-        if (!menuProduct) return <></>
+        if (products === undefined) return <></>
+        const productFromProducts = findObjectById(basketProduct.id, products)
+        if (!productFromProducts) return <></>
         return (
           <CSSTransition
             appear={true}
@@ -49,16 +49,16 @@ export default function BasketProducts() {
           >
             <div className="card-container">
               <BasketCard
-                {...menuProduct}
-                imageSource={menuProduct.imageSource ? menuProduct.imageSource : IMAGE_COMING_SOON}
+                {...productFromProducts}
+                imageSource={productFromProducts.imageSource ? productFromProducts.imageSource : IMAGE_COMING_SOON}
                 quantity={basketProduct.quantity}
                 onDelete={(event) => handleOnDelete(event, basketProduct.id)}
                 isClickable={isModeAdmin}
                 onClick={() => handleProductSelected(basketProduct.id)}
                 isSelected={checkIfProductIsClicked(basketProduct.id, productSelected.id)}
                 className={"card"}
-                price={getPrice(menuProduct)}
-                isPublicised={convertStringToBoolean(menuProduct.isPublicised)}
+                price={getPrice(productFromProducts)}
+                isPublicised={convertStringToBoolean(productFromProducts.isPublicised)}
               />
             </div>
           </CSSTransition>

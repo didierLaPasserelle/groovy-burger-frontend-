@@ -108,12 +108,12 @@ export const basketAnimation = css`
   }
 `
 
-export const menuAnimation = css`
+export const productsAnimation = css`
   /* MOUNTING */
-  .menu-animation-enter {
+  .products-animation-enter {
     opacity: 0.01;
     transform: translateX(-120px);
-    &.menu-animation-enter-active {
+    &.products-animation-enter-active {
       opacity: 1;
       transform: translateX(0);
       transition: all ${theme.animations.speed.quick} ease-out;
@@ -121,10 +121,10 @@ export const menuAnimation = css`
   }
 
   /* UNMOUNTING */
-  .menu-animation-exit {
+  .products-animation-exit {
     opacity: 1;
     transform: translateY(0);
-    &.menu-animation-exit-active {
+    &.products-animation-exit-active {
       opacity: 0.01;
       transition: ${theme.animations.speed.quick} ease-out;
     }
