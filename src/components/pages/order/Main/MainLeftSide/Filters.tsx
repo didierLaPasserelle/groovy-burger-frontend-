@@ -11,7 +11,7 @@ import { useEffect } from "react"
 export const Filters = () => {
     const { username } = useParams()
 
-    const { categories, toggleCategoryById, categoryAll, toggleAllCategories, toggleMenusCategory } = useOrderContext()
+    const { categories, toggleCategoryById, categoryAll, toggleAllCategories, toggleMenusCategory, categoryMenus } = useOrderContext()
 
     const toggleFilter = (categoryId: Category["id"]) => {
         if (categoryId === CATEGORY_ALL.id) {
@@ -36,6 +36,14 @@ export const Filters = () => {
     return (
         <FiltersStyled>
             <Chip className="filter" {...categoryAll} onClick={() => toggleFilter(CATEGORY_ALL.id)} />
+            <Chip
+                className="filter"
+                {...categoryMenus}
+                onClick={() => toggleFilter(categoryMenus.id)}
+                color={categoryMenus.isActive ? theme.colors.white : categoryMenus.color}
+                backgroundColor={theme.colors.purple}
+                isActive={categoryMenus.isActive === true}
+            />
             {categories.map((category) => {
                 return (
                     <Chip
