@@ -54,6 +54,8 @@ type OrderContextType = {
   resetMenus: (username: string) => void
   newMenu: Menu
   setNewMenu: React.Dispatch<React.SetStateAction<Menu>>
+  menuSelected: Menu
+  setMenuSelected: React.Dispatch<React.SetStateAction<Menu>>
 }
 
 // 1. Création du context
@@ -70,6 +72,7 @@ export const OrderContextProvider = ({ children }: PropsWithChildren) => {
   const [newCategory, setNewCategory] = useState<Category>(DEFAULT_CATEGORY)
   const [newMenu, setNewMenu] = useState<Menu>(EMPTY_MENU)
   const [productSelected, setProductSelected] = useState<Product>(EMPTY_PRODUCT)
+  const [menuSelected, setMenuSelected] = useState<Menu>(EMPTY_MENU)
   const titleEditRef = useRef<HTMLInputElement>(null)
   const { products, setProducts, handleAdd, handleDelete, handleEdit, resetProducts } = useProducts()
   const { basket, setBasket, handleAddToBasket, handleDeleteBasketProduct } = useBasket()
@@ -142,6 +145,8 @@ export const OrderContextProvider = ({ children }: PropsWithChildren) => {
     resetMenus,
     newMenu,
     setNewMenu,
+    menuSelected,
+    setMenuSelected,
   }
 
   return <OrderContext.Provider value={orderContextValue}>{children}</OrderContext.Provider>

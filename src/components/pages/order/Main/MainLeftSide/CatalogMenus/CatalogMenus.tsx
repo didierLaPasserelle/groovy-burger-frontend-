@@ -5,7 +5,7 @@ import { formatPrice } from "@/utils/maths"
 import Card from "@/components/reusable-ui/Card"
 import EmptyCatalogProductsAdmin from "@/components/pages/order/Main/MainLeftSide/CatalogProducts/EmptyCatalogProductsAdmin"
 import EmptyCatalogProductsClient from "@/components/pages/order/Main/MainLeftSide/CatalogProducts/EmptyCatalogProductsClient"
-import { IMAGE_COMING_SOON, IMAGE_NO_STOCK } from "@/constants/product"
+import { EMPTY_PRODUCT, IMAGE_COMING_SOON, IMAGE_NO_STOCK } from "@/constants/product"
 import { isEmpty } from "@/utils/array"
 import { CSSTransition, TransitionGroup } from "react-transition-group"
 import { productsAnimation } from "@/theme/animations"
@@ -20,12 +20,7 @@ type CatalogMenusProps = {
 }
 
 export default function CatalogMenus({ menus }: CatalogMenusProps) {
-    const {
-        isModeAdmin,
-        handleAddToBasket,
-        currentTabSelected,
-        resetMenus
-    } = useOrderContext()
+    const { isModeAdmin, handleAddToBasket, currentTabSelected, resetMenus, handleDeleteMenu, setProductSelected, menuSelected } = useOrderContext()
 
     const { username } = useParams()
 
@@ -35,6 +30,17 @@ export default function CatalogMenus({ menus }: CatalogMenusProps) {
     ) => {
         event.stopPropagation()
         username && handleAddToBasket(idProductToAdd, username)
+    }
+
+    const handleCardDelete = (
+        event: React.MouseEvent<HTMLButtonElement, MouseEvent>,
+        idOfMenuToDelete: string
+    ) => {
+        event.stopPropagation()
+        if (!username) return
+        handleDeleteMenu(idOfMenuToDelete, username)
+        // handleDeleteBasketProduct(idOfMenuToDelete, username) // à gérer dans un ticket future
+        idOfMenuToDelete === menuSelected.id && setProductSelected(EMPTY_PRODUCT)
     }
 
     let cardContainerClassName = isModeAdmin ? "card-container is-hoverable" : "card-container"
@@ -55,12 +61,15 @@ export default function CatalogMenus({ menus }: CatalogMenusProps) {
                         <Card
                             title={title}
                             imageSource={imageSource || IMAGE_COMING_SOON}
-                            leftDescription={formatPrice(typeof price === 'string' ? parseFloat(price) : price)}
+                            leftDescription={formatPrice(typeof price === "string" ? parseFloat(price) : price)}
                             hasDeleteButton={isModeAdmin}
-                            // onDelete={(event) => handleCardDelete(event, id)}
+                            onDelete={(event) => handleCardDelete(event, id)}
                             isHoverable={isModeAdmin}
                             // isSelected={checkIfProductIsClicked(id, menuSelected.id)}
-                            isMenu={currentTabSelected === ADMIN_TAB_LABEL.PRODUCT_ADD || currentTabSelected === ADMIN_TAB_LABEL.PRODUCT_EDIT}
+                            isMenu={
+                                currentTabSelected === ADMIN_TAB_LABEL.PRODUCT_ADD ||
+                                currentTabSelected === ADMIN_TAB_LABEL.PRODUCT_EDIT
+                            }
                             onAdd={(event) => handleAddButton(event, id)}
                             overlapImageSource={IMAGE_NO_STOCK}
                             isOverlapImageVisible={convertStringToBoolean(isAvailable) === false}
@@ -103,4 +112,4 @@ const CatalogMenusStyled = styled.div`
   .ribbon {
     z-index: 2;
   }
-` 
+`
