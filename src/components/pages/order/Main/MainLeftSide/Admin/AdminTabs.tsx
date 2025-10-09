@@ -19,6 +19,14 @@ export default function AdminTabs() {
 
   const tabs = getTabsConfig()
 
+  const getClassNameToApply = (tabIndex: ADMIN_TAB_LABEL): string => {
+    if (tabIndex === ADMIN_TAB_LABEL.MENU_ADD || tabIndex === ADMIN_TAB_LABEL.MENU_EDIT)
+      // pour que les onglets "menus" du panel admin apparaissent en violet quand on clique sur l'un d'entre eux.
+      return currentTabSelected === tabIndex ? "is-products-tab-active" : ""
+
+    return currentTabSelected === tabIndex ? "is-active" : "" // sinon en fond noir pour les onglets "produits"
+  }
+
   // affichage
   return (
     <AdminTabsStyled>
@@ -36,7 +44,7 @@ export default function AdminTabs() {
           label={tab.label}
           Icon={tab.Icon}
           onClick={() => selectTab(tab.index)}
-          className={currentTabSelected === tab.index ? "is-active" : ""}
+          className={getClassNameToApply(tab.index)}
         />
       ))}
     </AdminTabsStyled>
@@ -55,6 +63,11 @@ const AdminTabsStyled = styled.div`
     color: ${theme.colors.white};
   }
 
+  .is-products-tab-active {
+    background: ${theme.colors.purple};
+    border-color: ${theme.colors.purple};
+    color: ${theme.colors.white};
+  }
   button {
     margin-left: 1px;
   }

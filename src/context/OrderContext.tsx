@@ -10,6 +10,7 @@ import { Category } from "@/types/Category"
 import { DEFAULT_CATEGORY } from "@/constants/categories"
 import { useMenus } from "@/hooks/useMenus"
 import { Menu } from "@/types/Menu"
+import { EMPTY_MENU } from "@/constants/menu"
 
 type OrderContextType = {
   isModeAdmin: boolean
@@ -51,6 +52,8 @@ type OrderContextType = {
   handleDeleteMenu: (idOfMenuToDelete: string, username: string) => void
   handleMenuEdit: (menuBeingEdited: Menu, username: string) => void
   resetMenus: (username: string) => void
+  newMenu: Menu
+  setNewMenu: React.Dispatch<React.SetStateAction<Menu>>
 }
 
 // 1. Création du context
@@ -58,13 +61,14 @@ const OrderContext = createContext<OrderContextType | undefined>(undefined) // p
 
 // 2. Installation du context
 export const OrderContextProvider = ({ children }: PropsWithChildren) => {
-  const [isModeAdmin, setIsModeAdmin] = useState(false)
+  const [isModeAdmin, setIsModeAdmin] = useState(true)
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [currentTabSelected, setCurrentTabSelected] = useState<ADMIN_TAB_LABEL>(
-    ADMIN_TAB_LABEL.PRODUCT_ADD
+    ADMIN_TAB_LABEL.MENU_ADD
   )
-  const [newProduct, setNewProduct] = useState(EMPTY_PRODUCT)
-  const [newCategory, setNewCategory] = useState(DEFAULT_CATEGORY)
+  const [newProduct, setNewProduct] = useState<Product>(EMPTY_PRODUCT)
+  const [newCategory, setNewCategory] = useState<Category>(DEFAULT_CATEGORY)
+  const [newMenu, setNewMenu] = useState<Menu>(EMPTY_MENU)
   const [productSelected, setProductSelected] = useState<Product>(EMPTY_PRODUCT)
   const titleEditRef = useRef<HTMLInputElement>(null)
   const { products, setProducts, handleAdd, handleDelete, handleEdit, resetProducts } = useProducts()
@@ -136,6 +140,8 @@ export const OrderContextProvider = ({ children }: PropsWithChildren) => {
     handleDeleteMenu,
     handleMenuEdit,
     resetMenus,
+    newMenu,
+    setNewMenu,
   }
 
   return <OrderContext.Provider value={orderContextValue}>{children}</OrderContext.Provider>

@@ -9,7 +9,7 @@ import { deepClone } from "@/utils/array"
 import { updateMenusInDB } from "@/api/menus"
 
 export const useMenus = () => {
-  const [menus, setMenus] = useState<Menu[] | undefined>(fakeMenus.EMPTY)
+  const [menus, setMenus] = useState<Menu[] | undefined>()
 
   // comportements (gestionnaire de state ou "state handlers")
   const handleAddMenu = (newMenu: Menu, username: string) => {

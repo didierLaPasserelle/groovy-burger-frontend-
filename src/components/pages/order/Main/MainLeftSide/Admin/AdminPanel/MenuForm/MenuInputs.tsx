@@ -2,8 +2,7 @@ import React from "react"
 import TextInput from "@/components/reusable-ui/TextInput"
 import SelectInput from "@/components/reusable-ui/SelectInput"
 import styled from "styled-components"
-import { getInputTextsConfig, getSelectInputConfig } from "./inputConfig"
-import { Product } from "@/types/Product"
+import { getInputTextsConfig, getSelectInputConfig } from "./menuInputConfig"
 import { FormEvents } from "@/types/FormEvents"
 import { MultiSelect } from "@/components/reusable-ui/MultiSelect/MultiSelect"
 import { useOrderContext } from "@/context/OrderContext"
@@ -11,17 +10,18 @@ import { MultiValue } from "react-select"
 import { Category } from "@/types/Category"
 import { IoPricetag } from "react-icons/io5"
 import { ADMIN_TAB_LABEL } from "@/constants/tab"
+import { Menu } from "@/types/Menu"
 
-export type InputsProps = {
-  product: Product
+export type MenuInputsProps = {
+  menu: Menu
 } & FormEvents
 
-export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
-  ({ product, onChange, onFocus, onBlur }, ref) => {
+export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
+  ({ menu, onChange, onFocus, onBlur }, ref) => {
     const { categories, productSelected, newProduct, currentTabSelected } = useOrderContext()
 
-    const inputTexts = getInputTextsConfig(product)
-    const inputSelects = getSelectInputConfig(product)
+    const inputTexts = getInputTextsConfig(menu)
+    const inputSelects = getSelectInputConfig(menu)
 
     const onChangeMulti = (selectedCategories: MultiValue<Category>) => {
       const eventMulti = {
@@ -35,7 +35,7 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
 
     // affichage
     return (
-      <InputsStyled>
+      <MenuInputsStyled>
         <div className="first-row">
           {/* NAME */}
           <TextInput
@@ -62,7 +62,7 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
             options={categories}
             onChange={onChangeMulti}
             customIcon={IoPricetag}
-            placeholder="Catégorie (ex: Boisson)"
+            placeholder="Produits inclus dans le menu"
             value={currentTabSelected === ADMIN_TAB_LABEL.PRODUCT_ADD ? newProduct.categories : productSelected.categories}
             onFocus={onFocus}
             onBlur={onBlur}
@@ -86,12 +86,12 @@ export const Inputs = React.forwardRef<HTMLInputElement, InputsProps>(
             onBlur={onBlur}
           />
         ))}
-      </InputsStyled>
+      </MenuInputsStyled>
     )
   }
 )
 
-const InputsStyled = styled.div`
+const MenuInputsStyled = styled.div`
   /* border: 1px solid red; */
   /* background: blue; */
   grid-area: 1 / 2 / -2 / 3;

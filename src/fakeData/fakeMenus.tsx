@@ -61,7 +61,7 @@ const LARGE: Menu[] = [
     {
         id: "1",
         title: "Groovy Menu 1",
-        imageSource: "https://o-verruyes.fr/wp-content/uploads/2020/12/hamburger.png",
+        imageSource: "https://png.pngtree.com/png-clipart/20250316/original/pngtree-classic-burger-with-fries-and-drink-png-image_19458094.png",
         price: 0,
         categories: fakeCategories.LARGE.slice(0, 3),
         quantity: 0,

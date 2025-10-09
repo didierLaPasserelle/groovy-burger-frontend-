@@ -11,7 +11,7 @@ import { Category } from "@/types/Category"
 // ensemble des catégories disponibles pour tous les produits du catalog
 export const useCategories = () => {
   const [categories, setCategories] = useState<Category[]>(fakeCategories.LARGE) // sert à filtrer et afficher les produits par catégorie
-  const [categoryAll, setCategoryAll] = useState<Category>(CATEGORY_ALL)
+  const [categoryAll, setCategoryAll] = useState<Category>(CATEGORY_ALL) // c'est le bouton "Tous" qui s'affiche en haut à gauche du catalog produits
   const [categoryMenus, setCategoryMenus] = useState<Category>(CATEGORY_MENUS) // sert à filtrer et afficher uniquement la catégorie "menus" (l'onglet violet)
 
   // comportements (gestionnaire de state ou "state handlers")

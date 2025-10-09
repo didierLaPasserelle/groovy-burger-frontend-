@@ -1,15 +1,16 @@
 import { AiOutlinePlus } from "react-icons/ai"
 import { MdModeEditOutline } from "react-icons/md"
 //@ts-ignore
-import ProductEditForm from "./AdminPanel/ProductEditForm/ProductEditForm"
+import ProductEditForm from "./AdminPanel/ProductForm/ProductEditForm/ProductEditForm"
 //@ts-ignore
-import HintMessage from "./AdminPanel/ProductEditForm/HintMessage"
+import HintMessage from "./AdminPanel/ProductForm/ProductEditForm/HintMessage"
 //@ts-ignore
-import ProductAddForm from "./AdminPanel/ProductAddForm/ProductAddForm"
+import ProductAddForm from "./AdminPanel/ProductForm/ProductAddForm/ProductAddForm"
 import { TabType } from "@/types/Tab"
 import { ADMIN_TAB_LABEL } from "@/constants/tab"
-import { IoPricetag } from "react-icons/io5"
+import { IoFastFoodOutline, IoPricetag } from "react-icons/io5"
 import CategoryAddForm from "./AdminPanel/CategoryForm/CategoryAddForm"
+import MenuAddForm from "./AdminPanel/MenuForm/MenuAddForm/MenuAddForm"
 
 export const getTabsConfig = (hasAlreadyBeenClicked?: boolean): TabType[] => [
   {
@@ -29,6 +30,12 @@ export const getTabsConfig = (hasAlreadyBeenClicked?: boolean): TabType[] => [
     label: "Créer une catégorie",
     Icon: <IoPricetag />,
     Content: <CategoryAddForm />,
+  },
+  {
+    index: ADMIN_TAB_LABEL.MENU_ADD,
+    label: "Créer un menu",
+    Icon: <IoFastFoodOutline />,
+    Content: <MenuAddForm />,
   },
 ]
 
