@@ -47,7 +47,7 @@ export default function MenuAddForm() {
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = event.target
 
-    let menuPrice: number | string = newMenu.price
+    let menuPrice: number = newMenu.price
     let menuCategories: Category[] = newMenu.categories || []
 
     if (name === 'products') {
@@ -57,15 +57,12 @@ export default function MenuAddForm() {
     }
 
     if (name === 'price') {
-      // Permettre la saisie manuelle, mais sera écrasée si on change les produits
-      //menuPrice = Number(value.replace(',', '.')) // le vrai code à conserver. This is why : https://www.tella.tv/video/cmb986cqy000i0cl24lnp14l1/edit
-      menuPrice = value
+      menuPrice = value as unknown as number // car "value" (de event.target) est par défaut TOUJOURS de type string (même si c'est pas vrai dans la vraie vie)
     }
 
     const newMenuToUpdate: Menu = {
       ...newMenu,
       [name]: value,
-      //@ts-expect-error
       price: menuPrice,
       categories: menuCategories,
     }

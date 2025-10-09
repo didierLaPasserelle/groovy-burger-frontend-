@@ -3,7 +3,9 @@ import { Product } from "@/types/Product"
 import z from "zod"
 
 export const getMenuPrice = (products: Product[]) => {
-  return products ? products.reduce((acc, product) => acc + Number(product.price.toFixed(2)), 0) : 0
+  return products
+    ? products.reduce((total, product) => total + Number(product.price.toFixed(2)), 0)
+    : 0
 }
 
 export const getCategoriesFromMenuProducts = (products: Product[]): Category[] => {
