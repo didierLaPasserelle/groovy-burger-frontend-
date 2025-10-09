@@ -5,7 +5,7 @@ import { theme } from "@/theme/theme"
 import { CATEGORY_ALL } from "@/constants/categories"
 import { useParams } from "react-router-dom"
 import { Category } from "@/types/Category"
-import { CATEGORY_MENUS } from "@/constants/menus"
+import { CATEGORY_MENUS } from "@/constants/menu"
 import { useEffect } from "react"
 
 export const Filters = () => {
@@ -28,9 +28,10 @@ export const Filters = () => {
     }
 
 
-    // pour faire démarrer le filtre "Menus" par défaut le temps des tests
+    // pour faire démarrer le filtre "Menus" par défaut le temps des tests et du dev de la feature "onglet Menus"
     useEffect(() => {
-        toggleFilter(CATEGORY_ALL.id)
+        // toggleFilter(CATEGORY_ALL.id)
+        toggleFilter(CATEGORY_MENUS.id)
     }, [])
 
     return (

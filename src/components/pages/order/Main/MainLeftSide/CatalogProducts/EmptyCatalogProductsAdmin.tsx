@@ -2,11 +2,11 @@ import styled from "styled-components"
 import { theme } from "@/theme/theme"
 import Button from "@/components/reusable-ui/Button"
 
-type EmptyProductsAdminProps = {
+type EmptyCatalogProductsAdminProps = {
   onReset?: React.MouseEventHandler<HTMLButtonElement>
 }
 
-export default function EmptyProductsAdmin({ onReset }: EmptyProductsAdminProps) {
+export default function EmptyCatalogProductsAdmin({ onReset }: EmptyCatalogProductsAdminProps) {
   return (
     <EmptyProductsStyled>
       <span className="title">La liste de produits est vide ?</span>

@@ -8,6 +8,8 @@ import { ADMIN_TAB_LABEL } from "@/constants/tab"
 import { useCategories } from "@/hooks/useCategories"
 import { Category } from "@/types/Category"
 import { DEFAULT_CATEGORY } from "@/constants/categories"
+import { useMenus } from "@/hooks/useMenus"
+import { Menu } from "@/types/Menu"
 
 type OrderContextType = {
   isModeAdmin: boolean
@@ -43,6 +45,12 @@ type OrderContextType = {
   categoryMenus: Category
   newCategory: Category
   setNewCategory: React.Dispatch<React.SetStateAction<Category>>
+  menus: Menu[] | undefined
+  setMenus: React.Dispatch<React.SetStateAction<Menu[] | undefined>>
+  handleAddMenu: (newMenu: Menu, username: string) => void
+  handleDeleteMenu: (idOfMenuToDelete: string, username: string) => void
+  handleMenuEdit: (menuBeingEdited: Menu, username: string) => void
+  resetMenus: (username: string) => void
 }
 
 // 1. Création du context
@@ -71,6 +79,7 @@ export const OrderContextProvider = ({ children }: PropsWithChildren) => {
     toggleMenusCategory,
     categoryMenus,
   } = useCategories()
+  const { menus, setMenus, handleAddMenu, handleDeleteMenu, handleMenuEdit, resetMenus } = useMenus()
 
   const handleProductSelected = async (idProductClicked: string) => {
     if (!isModeAdmin || !products) return
@@ -121,6 +130,12 @@ export const OrderContextProvider = ({ children }: PropsWithChildren) => {
     categoryMenus,
     newCategory,
     setNewCategory,
+    menus,
+    setMenus,
+    handleAddMenu,
+    handleDeleteMenu,
+    handleMenuEdit,
+    resetMenus,
   }
 
   return <OrderContext.Provider value={orderContextValue}>{children}</OrderContext.Provider>

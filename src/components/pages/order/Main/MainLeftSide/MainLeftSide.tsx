@@ -6,9 +6,10 @@ import Admin from "./Admin/Admin"
 import CatalogProducts from "./CatalogProducts/CatalogProducts"
 import { Filters } from "./Filters"
 import LoadingMessage from "./CatalogProducts/LoadingMessage"
+import CatalogMenus from "../CatalogMenus/CatalogMenus"
 
 export default function MainLeftSide() {
-  const { isModeAdmin, products } = useOrderContext()
+  const { isModeAdmin, products, menus, categoryMenus } = useOrderContext()
 
   return (
     <MainLeftSideStyled>
@@ -17,7 +18,11 @@ export default function MainLeftSide() {
       ) : (
         <div className="filters-and-catalog-products">
           <Filters />
-          <CatalogProducts />
+          {categoryMenus.isActive ? (
+            <CatalogMenus menus={menus} />
+          ) : (
+            <CatalogProducts products={products} />
+          )}
         </div>
       )}
       {isModeAdmin && <Admin />}
