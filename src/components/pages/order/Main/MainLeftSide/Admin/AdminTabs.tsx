@@ -8,11 +8,18 @@ import { ADMIN_TAB_LABEL } from "@/constants/tab"
 
 export default function AdminTabs() {
   // state
-  const { isCollapsed, setIsCollapsed, currentTabSelected, setCurrentTabSelected } =
+  const { isCollapsed, setIsCollapsed, currentTabSelected, setCurrentTabSelected, toggleMenusCategory, toggleAllCategories } =
     useOrderContext()
 
   // comportements
   const selectTab = (tabSelected: ADMIN_TAB_LABEL) => {
+    if (tabSelected === ADMIN_TAB_LABEL.MENU_ADD || tabSelected === ADMIN_TAB_LABEL.MENU_EDIT) {
+      toggleMenusCategory()
+    }
+
+    if (tabSelected === ADMIN_TAB_LABEL.PRODUCT_ADD || tabSelected === ADMIN_TAB_LABEL.PRODUCT_EDIT) {
+      toggleAllCategories()
+    }
     setIsCollapsed(false) // tu m'ouvres le pannel
     setCurrentTabSelected(tabSelected)
   }
