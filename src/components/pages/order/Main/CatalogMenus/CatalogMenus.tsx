@@ -3,7 +3,7 @@ import { useOrderContext } from "@/context/OrderContext"
 import { theme } from "@/theme/theme"
 import { formatPrice } from "@/utils/maths"
 import Card from "@/components/reusable-ui/Card"
-import EmptyCatalogProductsAdmin from "../MainLeftSide/CatalogProducts/EmptyCatalogProductsClient"
+import EmptyCatalogProductsAdmin from "../MainLeftSide/CatalogProducts/EmptyCatalogProductsAdmin"
 import EmptyCatalogProductsClient from "../MainLeftSide/CatalogProducts/EmptyCatalogProductsClient"
 import { IMAGE_COMING_SOON, IMAGE_NO_STOCK } from "@/constants/product"
 import { isEmpty } from "@/utils/array"
@@ -48,7 +48,7 @@ export default function CatalogMenus({ menus }: CatalogMenusProps) {
 
     return (
         <TransitionGroup component={CatalogMenusStyled} className="menus">
-            {menus.map(({ id, title, imageSource, price, isAvailable, isPublicised, categories, oldPrice }) => (
+            {menus.map(({ id, title, imageSource, price, isAvailable, isPublicised, categories }) => (
                 <CSSTransition classNames={"menus-animation"} key={id} timeout={300}>
                     <div className={cardContainerClassName}>
                         {convertStringToBoolean(isPublicised) && <RibbonAnimated />}
@@ -60,7 +60,7 @@ export default function CatalogMenus({ menus }: CatalogMenusProps) {
                             // onDelete={(event) => handleCardDelete(event, id)}
                             isHoverable={isModeAdmin}
                             // isSelected={checkIfProductIsClicked(id, menuSelected.id)}
-                            isMenu={currentTabSelected === ADMIN_TAB_LABEL.ADD_MENU || currentTabSelected === ADMIN_TAB_LABEL.EDIT_MENU}
+                            isMenu={currentTabSelected === ADMIN_TAB_LABEL.PRODUCT_ADD || currentTabSelected === ADMIN_TAB_LABEL.PRODUCT_EDIT}
                             onAdd={(event) => handleAddButton(event, id)}
                             overlapImageSource={IMAGE_NO_STOCK}
                             isOverlapImageVisible={convertStringToBoolean(isAvailable) === false}
