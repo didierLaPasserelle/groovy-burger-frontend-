@@ -23,9 +23,9 @@ export const getCategoriesFromMenuProducts = (products: Product[]): Category[] =
 
 export const menuFormSchema = z.object({
   id: z.uuid(),
+  title: z.string().optional(),
   price: z.number().nonnegative("Le prix doit être un nombre positif ou 0").nullable(),
   imageSource: z.string().optional(),
-  title: z.string().optional(),
   quantity: z.number().int().positive().optional(), // Peut être absent, mais s'il est présent, il doit être un entier positif
   isAvailable: z
     .union([z.boolean(), z.string()])
