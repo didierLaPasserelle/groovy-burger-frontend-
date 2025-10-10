@@ -13,14 +13,22 @@ import { convertStringToBoolean } from "@/utils/string"
 import RibbonAnimated from "../CatalogProducts/RibbonAnimated"
 import { useParams } from "react-router-dom"
 import { Menu } from "@/types/Menu"
-import { ADMIN_TAB_LABEL } from "@/constants/tab"
+import { checkIfProductIsClicked } from "../CatalogProducts/helper"
 
 type CatalogMenusProps = {
     menus: Menu[] | undefined
 }
 
 export default function CatalogMenus({ menus }: CatalogMenusProps) {
-    const { isModeAdmin, handleAddToBasket, currentTabSelected, resetMenus, handleDeleteMenu, setProductSelected, menuSelected } = useOrderContext()
+    const {
+        isModeAdmin,
+        handleAddToBasket,
+        resetMenus,
+        handleDeleteMenu,
+        setProductSelected,
+        menuSelected,
+        handleMenuSelected,
+    } = useOrderContext()
 
     const { username } = useParams()
 
@@ -43,6 +51,10 @@ export default function CatalogMenus({ menus }: CatalogMenusProps) {
         idOfMenuToDelete === menuSelected.id && setProductSelected(EMPTY_PRODUCT)
     }
 
+    const handleMenuClick = (id: string) => {
+        handleMenuSelected(id)
+    }
+
     let cardContainerClassName = isModeAdmin ? "card-container is-hoverable" : "card-container"
 
     if (menus === undefined) return null
@@ -54,31 +66,32 @@ export default function CatalogMenus({ menus }: CatalogMenusProps) {
 
     return (
         <TransitionGroup component={CatalogMenusStyled} className="menus">
-            {menus.map(({ id, title, imageSource, price, isAvailable, isPublicised, categories }) => (
-                <CSSTransition classNames={"menus-animation"} key={id} timeout={300}>
-                    <div className={cardContainerClassName}>
-                        {convertStringToBoolean(isPublicised) && <RibbonAnimated />}
-                        <Card
-                            title={title}
-                            imageSource={imageSource || IMAGE_COMING_SOON}
-                            leftDescription={formatPrice(typeof price === "string" ? parseFloat(price) : price)}
-                            hasDeleteButton={isModeAdmin}
-                            onDelete={(event) => handleCardDelete(event, id)}
-                            isHoverable={isModeAdmin}
-                            // isSelected={checkIfProductIsClicked(id, menuSelected.id)}
-                            isMenu={
-                                currentTabSelected === ADMIN_TAB_LABEL.PRODUCT_ADD ||
-                                currentTabSelected === ADMIN_TAB_LABEL.PRODUCT_EDIT
-                            }
-                            onAdd={(event) => handleAddButton(event, id)}
-                            overlapImageSource={IMAGE_NO_STOCK}
-                            isOverlapImageVisible={convertStringToBoolean(isAvailable) === false}
-                            categories={categories}
-                        // onClick={() => handleMenuClick(id)}
-                        />
-                    </div>
-                </CSSTransition>
-            ))}
+            {menus.map((menu) => {
+                const isMenu = "products" in menu
+                const { id, title, imageSource, price, isAvailable, isPublicised, categories } = menu
+                return (
+                    <CSSTransition classNames={"menus-animation"} key={id} timeout={300}>
+                        <div className={cardContainerClassName}>
+                            {convertStringToBoolean(isPublicised) && <RibbonAnimated />}
+                            <Card
+                                title={title}
+                                imageSource={imageSource || IMAGE_COMING_SOON}
+                                leftDescription={formatPrice(typeof price === "string" ? parseFloat(price) : price)}
+                                hasDeleteButton={isModeAdmin}
+                                onDelete={(event) => handleCardDelete(event, id)}
+                                isHoverable={isModeAdmin}
+                                isSelected={checkIfProductIsClicked(id, menuSelected.id)}
+                                isMenu={isMenu}
+                                onAdd={(event) => handleAddButton(event, id)}
+                                overlapImageSource={IMAGE_NO_STOCK}
+                                isOverlapImageVisible={convertStringToBoolean(isAvailable) === false}
+                                categories={categories}
+                                onClick={() => handleMenuClick(id)}
+                            />
+                        </div>
+                    </CSSTransition>
+                )
+            })}
         </TransitionGroup>
     )
 }

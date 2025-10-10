@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react"
+import React, { useEffect, useState } from "react"
 import TextInput from "@/components/reusable-ui/TextInput"
 import SelectInput from "@/components/reusable-ui/SelectInput"
 import styled from "styled-components"
@@ -16,6 +16,18 @@ export type MenuInputsProps = {
   menu: Menu
 } & FormEvents
 
+export const getMultiSelectedProductOptions = (products: Product[]) => {
+  return products
+    ? products.map((product) => {
+      return {
+        ...product,
+        label: product.title, // "label" rajouté ici pour satisfaire aux props "options" qui exige au moins la propriété "label" dans le MultiSelect plus bas
+        value: product.id, // "value" rajouté ici pour satisfaire aux props "options" qui exige au moins la propriété "value" dans le MultiSelect plus bas
+      }
+    })
+    : []
+}
+
 export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
   ({ menu, onChange, onFocus, onBlur }, ref) => {
     const { products } = useOrderContext()
@@ -26,22 +38,22 @@ export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
     type MultiSelectOption = { value: string; label: string }
 
     // Duck Typing : si au moins y'a un Product c'est ok, même si y'a plusse de propriétés que prévu dans le type attendu.
-    const multiSelectProductOptions: (MultiSelectOption & Product)[] = products ? products.map((product) => {
-      return ({
-        ...product,
-        label: product.title, // "label" rajouté ici pour satisfaire aux props "options" qui exige au moins la propriété "label" dans le MultiSelect plus bas
-        value: product.id, // "value" rajouté ici pour satisfaire aux props "options" qui exige au moins la propriété "value" dans le MultiSelect plus bas
-      })
-    }) : []
+    const multiSelectProductOptions: (MultiSelectOption & Product)[] =
+      getMultiSelectedProductOptions(products || [])
 
     const inputTexts = getInputTextsConfig(menu)
     const inputSelects = getSelectInputConfig(menu)
 
     // useEffet pour détecter l'augmentation du prix et calculer le prix du produit ajouté
     useEffect(() => {
-      if (menu.price > previousPrice && previousPrice > 0 && menu.products && menu.products.length > 1) {
-        const productPrice = menu.price - previousPrice
-        setAddedProductPrice(productPrice)
+      const hasMenuPriceChanged = menu.price > previousPrice
+      const hasMenuAtLeastOneProduct = menu?.products?.length > 1
+
+      const mustActivatePriceAnimation = hasMenuAtLeastOneProduct && hasMenuPriceChanged
+
+      if (mustActivatePriceAnimation) {
+        const productPriceJustAdded = menu.price - previousPrice
+        setAddedProductPrice(productPriceJustAdded)
         setIsPriceAnimationVisible(true)
       }
       setPreviousPrice(menu.price)
@@ -51,7 +63,7 @@ export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
       const eventMulti = {
         target: {
           name: "products",
-          value: selectedProducts
+          value: selectedProducts,
         },
       } as unknown as React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
       onChange && onChange(eventMulti)
@@ -168,7 +180,7 @@ const MenuInputsStyled = styled.div`
     grid-area: 3/1/4/2;
     position: relative;
   }
-  
+
   .price {
     grid-area: 3/1/4/2;
   }

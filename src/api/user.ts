@@ -8,7 +8,7 @@ import { fakeMenus } from "@/fakeData/fakeMenus"
 const NEW_USER_BY_DEFAULT = {
   products: fakeProducts.LARGE,
   categories: fakeCategories.LARGE,
-  menus: fakeMenus.LARGE,
+  menus: fakeMenus.MEDIUM,
 }
 
 export const getUser = async (idUser: string): Promise<User | undefined> => {

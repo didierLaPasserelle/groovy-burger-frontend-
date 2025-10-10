@@ -11,6 +11,7 @@ import { DEFAULT_CATEGORY } from "@/constants/categories"
 import { useMenus } from "@/hooks/useMenus"
 import { Menu } from "@/types/Menu"
 import { EMPTY_MENU } from "@/constants/menu"
+import { getMultiSelectedProductOptions } from "@/components/pages/order/Main/MainLeftSide/Admin/AdminPanel/MenuForm/MenuInputs"
 
 type OrderContextType = {
   isModeAdmin: boolean
@@ -56,6 +57,8 @@ type OrderContextType = {
   setNewMenu: React.Dispatch<React.SetStateAction<Menu>>
   menuSelected: Menu
   setMenuSelected: React.Dispatch<React.SetStateAction<Menu>>
+  handleMenuSelected: (idMenuClicked: string) => Promise<void>
+  titleMenuEditRef: React.RefObject<HTMLInputElement>
 }
 
 // 1. Création du context
@@ -66,7 +69,7 @@ export const OrderContextProvider = ({ children }: PropsWithChildren) => {
   const [isModeAdmin, setIsModeAdmin] = useState(true)
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [currentTabSelected, setCurrentTabSelected] = useState<ADMIN_TAB_LABEL>(
-    ADMIN_TAB_LABEL.MENU_ADD
+    ADMIN_TAB_LABEL.MENU_EDIT
   )
   const [newProduct, setNewProduct] = useState<Product>(EMPTY_PRODUCT)
   const [newCategory, setNewCategory] = useState<Category>(DEFAULT_CATEGORY)
@@ -74,6 +77,7 @@ export const OrderContextProvider = ({ children }: PropsWithChildren) => {
   const [productSelected, setProductSelected] = useState<Product>(EMPTY_PRODUCT)
   const [menuSelected, setMenuSelected] = useState<Menu>(EMPTY_MENU)
   const titleEditRef = useRef<HTMLInputElement>(null)
+  const titleMenuEditRef = useRef<HTMLInputElement>(null)
   const { products, setProducts, handleAdd, handleDelete, handleEdit, resetProducts } = useProducts()
   const { basket, setBasket, handleAddToBasket, handleDeleteBasketProduct } = useBasket()
   const {
@@ -97,6 +101,20 @@ export const OrderContextProvider = ({ children }: PropsWithChildren) => {
     await setProductSelected(productClickedOn)
     // titleEditRef.current && titleEditRef.current.focus() // ériture équivalente
     titleEditRef.current?.focus()
+  }
+
+  const handleMenuSelected = async (idMenuClicked: string) => {
+    console.log('idMenuClicked: ', idMenuClicked)
+    if (!isModeAdmin || !menus) return
+    const menuClickedOn = findObjectById(idMenuClicked, menus)
+    if (!menuClickedOn) return
+    await setIsCollapsed(false)
+    await setCurrentTabSelected(ADMIN_TAB_LABEL.MENU_EDIT)
+    await setMenuSelected(menuClickedOn)
+    const newProducts = getMultiSelectedProductOptions(menuClickedOn.products)
+    const menuSelectedAugmentedWithLabelAndValue = { ...menuClickedOn, products: newProducts }
+    setMenuSelected(menuSelectedAugmentedWithLabelAndValue)
+    titleMenuEditRef.current?.focus()
   }
 
   const hidePanel = () => {
@@ -147,6 +165,8 @@ export const OrderContextProvider = ({ children }: PropsWithChildren) => {
     setNewMenu,
     menuSelected,
     setMenuSelected,
+    handleMenuSelected,
+    titleMenuEditRef
   }
 
   return <OrderContext.Provider value={orderContextValue}>{children}</OrderContext.Provider>
