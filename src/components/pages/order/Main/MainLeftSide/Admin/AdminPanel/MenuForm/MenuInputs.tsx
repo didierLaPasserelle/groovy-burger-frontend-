@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useState, useEffect } from "react"
 import TextInput from "@/components/reusable-ui/TextInput"
 import SelectInput from "@/components/reusable-ui/SelectInput"
 import styled from "styled-components"
@@ -10,6 +10,7 @@ import { MultiValue } from "react-select"
 import { IoPricetag } from "react-icons/io5"
 import { Menu } from "@/types/Menu"
 import { Product } from "@/types/Product"
+import PriceAnimated from "./PriceAnimated"
 
 export type MenuInputsProps = {
   menu: Menu
@@ -18,6 +19,9 @@ export type MenuInputsProps = {
 export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
   ({ menu, onChange, onFocus, onBlur }, ref) => {
     const { products } = useOrderContext()
+    const [previousPrice, setPreviousPrice] = useState(menu.price)
+    const [isPriceAnimationVisible, setIsPriceAnimationVisible] = useState(false)
+    const [addedProductPrice, setAddedProductPrice] = useState(0)
 
     type MultiSelectOption = { value: string; label: string }
 
@@ -33,6 +37,16 @@ export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
     const inputTexts = getInputTextsConfig(menu)
     const inputSelects = getSelectInputConfig(menu)
 
+    // useEffet pour détecter l'augmentation du prix et calculer le prix du produit ajouté
+    useEffect(() => {
+      if (menu.price > previousPrice && previousPrice > 0 && menu.products && menu.products.length > 1) {
+        const productPrice = menu.price - previousPrice
+        setAddedProductPrice(productPrice)
+        setIsPriceAnimationVisible(true)
+      }
+      setPreviousPrice(menu.price)
+    }, [menu.price, previousPrice])
+
     const onChangeMulti = (selectedProducts: MultiValue<Product>) => {
       const eventMulti = {
         target: {
@@ -41,6 +55,10 @@ export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
         },
       } as unknown as React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
       onChange && onChange(eventMulti)
+    }
+
+    const handlePriceAnimationEnd = () => {
+      setIsPriceAnimationVisible(false)
     }
 
     // affichage
@@ -79,13 +97,21 @@ export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
           />
         </div>
         {/* PRICE */}
-        <TextInput
-          {...inputTexts[3]}
-          onChange={onChange}
-          version="minimalist"
-          onFocus={onFocus}
-          onBlur={onBlur}
-        />
+        <div className="price-container">
+          <PriceAnimated
+            isVisible={isPriceAnimationVisible}
+            onAnimationEnd={handlePriceAnimationEnd}
+            className="price-animated"
+            price={addedProductPrice}
+          />
+          <TextInput
+            {...inputTexts[3]}
+            onChange={onChange}
+            version="minimalist"
+            onFocus={onFocus}
+            onBlur={onBlur}
+          />
+        </div>
         {/* STOCK ET PUB */}
         {inputSelects.map((inputSelect) => (
           <SelectInput
@@ -138,7 +164,16 @@ const MenuInputsStyled = styled.div`
   }
 
   // ROW 3
+  .price-container {
+    grid-area: 3/1/4/2;
+    position: relative;
+  }
+  
   .price {
     grid-area: 3/1/4/2;
+  }
+
+  .price-animated {
+    /* border: 1px solid blue; */
   }
 `
