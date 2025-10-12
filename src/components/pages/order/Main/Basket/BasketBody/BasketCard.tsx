@@ -31,7 +31,6 @@ export default function BasketCard({
   isPublicised,
   isMenu,
 }: BasketCardProps) {
-  console.log('isMenu: ', isMenu)
   return (
     <BasketCardStyled className={className} $isClickable={isClickable} onClick={onClick} $isSelected={isSelected} $isMenu={isMenu}>
       <div className="delete-button" onClick={onDelete}>

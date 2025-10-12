@@ -5,7 +5,7 @@ import { formatPrice } from "@/utils/maths"
 import Card from "@/components/reusable-ui/Card"
 import EmptyCatalogProductsAdmin from "@/components/pages/order/Main/MainLeftSide/CatalogProducts/EmptyCatalogProductsAdmin"
 import EmptyCatalogProductsClient from "@/components/pages/order/Main/MainLeftSide/CatalogProducts/EmptyCatalogProductsClient"
-import { EMPTY_PRODUCT, IMAGE_COMING_SOON, IMAGE_NO_STOCK } from "@/constants/product"
+import { IMAGE_COMING_SOON, IMAGE_NO_STOCK } from "@/constants/product"
 import { isEmpty } from "@/utils/array"
 import { CSSTransition, TransitionGroup } from "react-transition-group"
 import { productsAnimation } from "@/theme/animations"
@@ -14,6 +14,7 @@ import RibbonAnimated from "../CatalogProducts/RibbonAnimated"
 import { useParams } from "react-router-dom"
 import { Menu } from "@/types/Menu"
 import { checkIfProductIsClicked } from "../CatalogProducts/helper"
+import { EMPTY_MENU } from "@/constants/menu"
 
 type CatalogMenusProps = {
     menus: Menu[] | undefined
@@ -25,7 +26,7 @@ export default function CatalogMenus({ menus }: CatalogMenusProps) {
         handleAddToBasket,
         resetMenus,
         handleDeleteMenu,
-        setProductSelected,
+        setMenuSelected,
         menuSelected,
         handleMenuSelected,
     } = useOrderContext()
@@ -48,7 +49,7 @@ export default function CatalogMenus({ menus }: CatalogMenusProps) {
         if (!username) return
         handleDeleteMenu(idOfMenuToDelete, username)
         // handleDeleteBasketProduct(idOfMenuToDelete, username) // à gérer dans un ticket future
-        idOfMenuToDelete === menuSelected.id && setProductSelected(EMPTY_PRODUCT)
+        idOfMenuToDelete === menuSelected.id && setMenuSelected(EMPTY_MENU)
     }
 
     const handleMenuClick = (id: string) => {

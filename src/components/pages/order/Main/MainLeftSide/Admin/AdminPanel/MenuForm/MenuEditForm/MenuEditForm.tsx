@@ -54,7 +54,6 @@ export default function MenuEditForm() {
   const handleOnBlur = (event: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => {
     const valueOnBlur = event.target.value
     if (valueOnFocus !== valueOnBlur) {
-      console.log("ça a changé !!")
       displaySuccessMessage()
     }
   }

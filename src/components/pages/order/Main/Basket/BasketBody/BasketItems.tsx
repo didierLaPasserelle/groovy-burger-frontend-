@@ -41,7 +41,6 @@ export default function BasketItems() {
                 if (products === undefined || menus === undefined) return <></>
                 const basketItem = getBasketItem(basketProduct.id, products, menus)
                 if (!basketItem) return <></>
-                console.log('basketItem: ', basketItem)
                 return (
                     <CSSTransition
                         appear={true}

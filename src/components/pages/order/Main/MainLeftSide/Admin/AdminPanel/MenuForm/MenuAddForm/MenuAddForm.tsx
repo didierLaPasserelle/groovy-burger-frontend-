@@ -46,7 +46,6 @@ export default function MenuAddForm() {
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = event.target
-    console.log('value MenuAddForm: ', value)
 
 
     let menuPrice: number = newMenu.price

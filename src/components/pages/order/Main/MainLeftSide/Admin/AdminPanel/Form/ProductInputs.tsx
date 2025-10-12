@@ -19,7 +19,6 @@ export type ProductInputsProps = {
 export const ProductInputs = React.forwardRef<HTMLInputElement, ProductInputsProps>(
   ({ product, onChange, onFocus, onBlur }, ref) => {
     const { categories, productSelected, newProduct, currentTabSelected } = useOrderContext()
-    console.log('categories: ', categories)
 
     const inputTexts = getInputTextsConfig(product)
     const inputSelects = getSelectInputConfig(product)

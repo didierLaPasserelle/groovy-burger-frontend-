@@ -66,10 +66,10 @@ const OrderContext = createContext<OrderContextType | undefined>(undefined) // p
 
 // 2. Installation du context
 export const OrderContextProvider = ({ children }: PropsWithChildren) => {
-  const [isModeAdmin, setIsModeAdmin] = useState(true)
+  const [isModeAdmin, setIsModeAdmin] = useState(false)
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [currentTabSelected, setCurrentTabSelected] = useState<ADMIN_TAB_LABEL>(
-    ADMIN_TAB_LABEL.MENU_EDIT
+    ADMIN_TAB_LABEL.PRODUCT_ADD
   )
   const [newProduct, setNewProduct] = useState<Product>(EMPTY_PRODUCT)
   const [newCategory, setNewCategory] = useState<Category>(DEFAULT_CATEGORY)
@@ -104,7 +104,6 @@ export const OrderContextProvider = ({ children }: PropsWithChildren) => {
   }
 
   const handleMenuSelected = async (idMenuClicked: string) => {
-    console.log('idMenuClicked: ', idMenuClicked)
     if (!isModeAdmin || !menus) return
     const menuClickedOn = findObjectById(idMenuClicked, menus)
     if (!menuClickedOn) return

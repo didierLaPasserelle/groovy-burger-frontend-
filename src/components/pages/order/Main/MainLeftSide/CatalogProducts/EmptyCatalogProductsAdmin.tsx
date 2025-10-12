@@ -9,7 +9,7 @@ type EmptyCatalogProductsAdminProps = {
 export default function EmptyCatalogProductsAdmin({ onReset }: EmptyCatalogProductsAdminProps) {
   return (
     <EmptyProductsStyled>
-      <span className="title">La liste de produits est vide ?</span>
+      <span className="title">Plus de produit ?</span>
       <span className="description">Cliquez ci-dessous pour le réinitialiser</span>
       <Button label={"Générer de nouveaux produits"} onClick={onReset} />
     </EmptyProductsStyled>

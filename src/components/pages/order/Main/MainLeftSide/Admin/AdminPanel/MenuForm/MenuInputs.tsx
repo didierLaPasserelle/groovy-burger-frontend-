@@ -31,7 +31,7 @@ export const getMultiSelectedProductOptions = (products: Product[]) => {
 export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
   ({ menu, onChange, onFocus, onBlur }, ref) => {
     const { products } = useOrderContext()
-    const [previousPrice, setPreviousPrice] = useState(menu.price)
+    const [previousMenu, setPreviousMenu] = useState<Pick<Menu, "id" | "price">>(menu)
     const [isPriceAnimationVisible, setIsPriceAnimationVisible] = useState(false)
     const [addedProductPrice, setAddedProductPrice] = useState(0)
 
@@ -46,18 +46,25 @@ export const MenuInputs = React.forwardRef<HTMLInputElement, MenuInputsProps>(
 
     // useEffet pour détecter l'augmentation du prix et calculer le prix du produit ajouté
     useEffect(() => {
-      const hasMenuPriceChanged = menu.price > previousPrice
+      const isSameMenu = menu.id === previousMenu.id
+      const hasMenuPriceChanged = menu.price > previousMenu.price
       const hasMenuAtLeastOneProduct = menu?.products?.length > 1
 
-      const mustActivatePriceAnimation = hasMenuAtLeastOneProduct && hasMenuPriceChanged
+      // en gros, faut 3 conditions pour activer l'animation du prix "mustActivatePriceAnimation"
+      const mustActivatePriceAnimation =
+        isSameMenu && hasMenuAtLeastOneProduct && hasMenuPriceChanged
 
       if (mustActivatePriceAnimation) {
-        const productPriceJustAdded = menu.price - previousPrice
+        const productPriceJustAdded = menu.price - previousMenu.price
         setAddedProductPrice(productPriceJustAdded)
         setIsPriceAnimationVisible(true)
       }
-      setPreviousPrice(menu.price)
-    }, [menu.price, previousPrice])
+
+      setPreviousMenu({
+        price: menu.price,
+        id: menu.id,
+      })
+    }, [menu.price, menu.id, previousMenu.price, previousMenu.id])
 
     const onChangeMulti = (selectedProducts: MultiValue<Product>) => {
       const eventMulti = {
@@ -179,13 +186,6 @@ const MenuInputsStyled = styled.div`
   .price-container {
     grid-area: 3/1/4/2;
     position: relative;
-  }
-
-  .price {
-    grid-area: 3/1/4/2;
-  }
-
-  .price-animated {
-    /* border: 1px solid blue; */
+    display: grid;
   }
 `
