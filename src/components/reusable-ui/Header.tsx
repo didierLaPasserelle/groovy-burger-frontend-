@@ -9,7 +9,7 @@ import { PropsWithChildren } from "react"
 
 // 2e méthode : PropsWithChildren
 
-export default function Header({ children }: PropsWithChildren) {
+export default function Header({ children }: PropsWithChildren & { className?: string }) {
   return <HeaderStyled>{children}</HeaderStyled>
 }
 

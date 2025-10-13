@@ -7,7 +7,7 @@ import BasketBody from "./BasketBody/BasketBody"
 export default function Basket() {
   return (
     <BasketStyled>
-      <BasketHeader />
+      <BasketHeader className="basket-header" />
       <BasketBody />
       <BasketFooter />
     </BasketStyled>
