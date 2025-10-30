@@ -50,6 +50,7 @@ export default function BasketItems() {
                     >
                         <div className="card-container">
                             <BasketCard
+                                key={basketItem.id}
                                 {...basketItem}
                                 imageSource={basketItem.imageSource ? basketItem.imageSource : IMAGE_COMING_SOON}
                                 quantity={basketProduct.quantity}

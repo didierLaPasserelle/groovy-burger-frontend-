@@ -6,17 +6,20 @@ import CasinoEffect from "@/components/reusable-ui/CasinoEffect"
 import Button from "@/components/reusable-ui/Button"
 import { IoChevronForward } from "react-icons/io5"
 import { isEmpty } from "@/utils/array"
+import { useModalContext } from "@/context/ModalContext"
+import { useParams } from "react-router-dom"
 
 export default function BasketFooter() {
-  const { basket, products, menus } = useOrderContext()
-  // const { setIsModalVisible } = useModalContext()
+  const { basket, products, menus, emptyBasket } = useOrderContext()
+  const { setIsModalKitchenVisible } = useModalContext()
+  const { username } = useParams()
 
   const sumToPay = calculateSumToPay(basket, products, menus)
 
   const handleOnClick = async () => {
-    // setIsModalVisible(true)
-    // await new Promise((resolve) => setTimeout(resolve, 1000))
-    // username && emptyBasket(username)
+    setIsModalKitchenVisible(true)
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    username && emptyBasket(username)
   }
 
   return (

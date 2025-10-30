@@ -93,6 +93,12 @@ const animations = {
   },
 }
 
+const breakpoints = {
+  mobile: "768px",
+  tablet: "1024px",
+  desktop: "1440px",
+}
+
 export const theme = {
   colors,
   fonts,
@@ -101,4 +107,5 @@ export const theme = {
   shadows,
   spacing,
   animations,
+  breakpoints,
 }
