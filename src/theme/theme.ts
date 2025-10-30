@@ -46,6 +46,7 @@ const fonts = {
     P1: "18px",
     P2: "20px",
     P3: "24px",
+    P3bis: "32px",
     P4: "36px",
     P5: "48px",
     P6: "60px",
