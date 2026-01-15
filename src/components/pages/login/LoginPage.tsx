@@ -2,15 +2,19 @@ import styled from "styled-components"
 import Logo from "@/components/reusable-ui/Logo"
 import LoginForm from "./LoginForm"
 import Copyrights from "@/components/reusable-ui/Copyrights"
+import HealthCheckButtons from "./HealthCheckButtons"
+import ToastAdmin from "@/components/pages/order/Navbar/ToastAdmin"
 
 export default function LoginPage() {
   return (
     <LoginPageStyled>
+      <HealthCheckButtons />
       <div className="container">
         <Logo className={"logo-login-page"} />
         <LoginForm />
       </div>
       <Copyrights />
+      <ToastAdmin />
     </LoginPageStyled>
   )
 }
