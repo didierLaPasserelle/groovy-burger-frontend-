@@ -1,8 +1,8 @@
 {
-  "workbench.colorCustomizations": {
-    "titleBar.activeBackground": "#c41e3a",
-    "titleBar.activeForeground": "#ffffff",
-    "titleBar.inactiveBackground": "#a01a2e",
-    "titleBar.inactiveForeground": "#ffffff"
+    "workbench.colorCustomizations": {
+      "titleBar.activeBackground": "#F7DF1E",
+      "titleBar.activeForeground": "#000000",
+      "titleBar.inactiveBackground": "#D4C01A",
+      "titleBar.inactiveForeground": "#000000"
+    }
   }
-}
